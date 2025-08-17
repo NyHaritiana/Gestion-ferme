@@ -1,0 +1,245 @@
+<!-- Charger Bootstrap Icons (nécessaire pour les icônes "bi") -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Font Awesome (si vous en avez besoin pour d'autres icônes) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div id="alertContainer"></div>
+<!--<div class="page-container">
+    <header>
+        <h2 class="title-header mb-2" >
+           Historique de mouvement
+        </h2>
+      
+    </header>
+</div>-->
+                  
+ 
+<!-- Conteneur global ajusté -->
+<div class="d-flex justify-content-between align-items-start flex-nowrap w-100 mt-1 " style="gap: 10px; margin-top: none">
+  
+  <!-- Formulaire de recherche 
+                             
+  <form (ngSubmit)="rechercherHistorique()" style="margin-top: 30px;" class="mt-0">
+    <div class="search-fields">
+        <div class="form-inline">
+            <input 
+    type="text" 
+    class="form-control" 
+    placeholder="Nom de l'aliment" 
+    [(ngModel)]="searchCriteria.nom_aliment" 
+    (input)="rechercherHistorique()" 
+    (input)="onSearchInputChange()"
+
+    name="nom_aliment">
+
+            <input 
+                type="text" 
+                class="form-control" 
+                placeholder="jj/mm/aaaa ou aaaa" 
+                [(ngModel)]="searchCriteria.date"
+                 (input)="rechercherHistorique()"
+                (input)="onSearchInputChange()"
+                (keydown)="onDateKeydown($event)"
+                name="date"
+                #dateInput="ngModel">
+
+            <button type="submit" class="btn btn-primary ml-2">
+                <i class="fas fa-search"></i> Rechercher
+            </button>
+        </div>
+
+        <div *ngIf="showMessage" class="alert alert-{{messageType}} fixed-top mx-auto mt-3" style="width: fit-content;">
+            {{messageText}}
+        </div>
+    </div>
+</form>-->
+
+ 
+</div>
+
+<!-- Bouton d'ajout 
+<div class="d-flex justify-content-end mt-2">
+  <button  (click)="openModal()"  class="btn btn-success">
+     <i class="bi bi-file-earmark-pdf"></i> Générer Pdf 
+  </button>
+</div>-->
+
+
+
+<div class="table-container">
+    <!--<div class="table-responsive mt-2">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Aliment</th>
+              <th>Quantité</th>
+              <th>Type d'opération</th>
+              <th>Motif</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let mouvement of historiqueStock | paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center">
+              <td>{{ mouvement.aliment }} ({{ mouvement.unite }})</td>
+              <td [class.text-success]="mouvement.quantite > 0" 
+                  [class.text-danger]="mouvement.quantite < 0">
+                {{ mouvement.quantite > 0 ? '+' : '' }}{{ mouvement.quantite }}
+              </td>
+              <td>
+                <span [ngClass]="{
+                  ' bg-success': mouvement.operation_type === 'entree',
+                  ' bg-danger': mouvement.operation_type === 'sortie',
+                  ' bg-warning': mouvement.operation_type === 'ajustement'
+                }" style="color: white;border-radius: 10px; padding: 2px 12px;">
+                  {{ getOperationLabel(mouvement.operation_type) }}
+                </span>
+              </td>
+              <td>{{ mouvement.motif }}</td>
+              <td>{{ mouvement.date_ajout | date:'dd/MM/yyyy' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>-->
+  
+      
+      
+  
+
+
+
+
+  <div class="modal advanced-modal" #formModal tabindex="-1" aria-hidden="true" 
+  style="background-color: transparent; pointer-events: none; z-index: 1060;">
+  <div class="modal-dialog modal-lg" style="pointer-events: auto; display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="formModalLabel">
+              <i class="bi bi-file-earmark-pdf"></i> {{ rationId ? 'Modifier Stock' : 'Génerer stock' }}
+            </h5>
+            <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fermer"></button>
+          </div>
+          
+           <form #alimentForm="ngForm" (ngSubmit)="genererRelevePDF()">
+            <!-- Ajout des champs date -->
+            <div class="form-group">
+              <label for="date_debut">Date de début*</label>
+              <input type="date" class="form-control" id="date_debut" name="date_debut"
+                     required [(ngModel)]="date_debut">
+            </div>
+          
+            <div class="form-group">
+              <label for="date_fin">Date de fin*</label>
+              <input type="date" class="form-control" id="date_fin" name="date_fin"
+                     required [(ngModel)]="date_fin">
+            </div>
+          
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary me-2" (click)="resetForm()">Annuler</button>
+              <button type="submit" class="btn btn-primary" [disabled]="alimentForm.invalid">
+                Générer le PDF
+              </button>
+            </div>
+          </form>
+          
+    </div>
+  </div>
+</div>
+
+<div class="card shadow mb-4">
+  <div class="d-flex justify-content-between card-header py-3">
+      <h6 class="title-table m-0 font-weight-bold">Historiques</h6>
+      <div class="d-flex">
+        <i class="bi bi-file-earmark-pdf cursor-pointer">pdf</i>
+        <h6 [routerLink]="['/animal/aliments']" class="retour m-0">retour</h6>
+      </div>
+  </div>
+  <div class="card-body">
+      <div class="table-responsive">
+          <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+              <thead>
+                  <tr>
+                    <th>Aliment</th>
+                    <th>Quantité</th>
+                    <th>Type d'opération</th>
+                    <th>Motif</th>
+                    <th>Date</th>
+                  </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let mouvement of historiqueStock | paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center">
+                  <td>{{ mouvement.aliment }} ({{ mouvement.unite }})</td>
+                  <td [class.text-success]="mouvement.quantite > 0" 
+                      [class.text-danger]="mouvement.quantite < 0">
+                    {{ mouvement.quantite > 0 ? '+' : '' }}{{ mouvement.quantite }}
+                  </td>
+                  <td>
+                    <span [ngClass]="{
+                      ' bg-success': mouvement.operation_type === 'entree',
+                      ' bg-danger': mouvement.operation_type === 'sortie',
+                      ' bg-warning': mouvement.operation_type === 'ajustement'
+                    }" style="color: white;border-radius: 10px; padding: 2px 12px;">
+                      {{ getOperationLabel(mouvement.operation_type) }}
+                    </span>
+                  </td>
+                  <td>{{ mouvement.motif }}</td>
+                  <td>{{ mouvement.date_ajout | date:'dd/MM/yyyy' }}</td>
+                </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    previousLabel="Previous"
+    nextLabel="Next">
+  </pagination-controls>
+</div>
+
+<!-- Boîte de dialogue de succès -->
+<div class="modal" #successModal id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="successModalLabel"><i class="bi bi-check-circle-fill me-3" ></i>Succès</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+  <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+  <p *ngIf="successMessage">{{ successMessage }}</p>
+</div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal" (click)="closeSuccessModal()" >OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Confirmation de la suppression -->
+<div class="modal fade" #confirmDeleteModal id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white">
+        <i class="bi bi-trash-fill me-2"></i>
+        <h5 class="modal-title">Confirmation de suppression</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p>Êtes-vous sûr de vouloir supprimer cette ration ?</p>
+      </div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="supprimerRation()" >Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+
+
+

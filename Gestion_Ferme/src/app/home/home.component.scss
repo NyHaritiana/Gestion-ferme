@@ -1,0 +1,76 @@
+.home-container {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+  
+.cards-scroll-container {
+    max-width: 100%;
+    overflow-x: auto; 
+}
+  
+.cards-scroll-container .d-flex {
+    flex-wrap: wrap;
+}
+  
+.module-card {
+    flex: 0 0 auto;
+    width: 21rem;
+    margin-bottom: 10px;
+}
+  
+  
+
+h2 {
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f7bf058f;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+h3{
+    color: #686868;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+i {
+    color:#f7be05;
+}
+
+.btn {
+    border : 1px solid #f7be05;
+    color: #f7be05;
+    font-weight: 600;
+    font-size: medium;
+}
+.btn:hover {
+    background-color :  #056399;
+    border : 1px solid #056399;
+    color: white;
+}
+.btn:hover i {
+    color: white;
+}
+
+
+.bg-light-green {
+    background-image: url('./images/ferm.jpg');
+    background-repeat: no-repeat;
+    background-color: #e7e4de96;
+    background-size: cover;
+    background-position: right;
+}
+
+.text-dark-green {
+    color: #f7be05;
+}
+.module-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+

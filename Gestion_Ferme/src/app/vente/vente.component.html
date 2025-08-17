@@ -1,0 +1,339 @@
+<div class="page-container">
+      
+  <!--<header>
+    <h2 class="title-header">
+        Registre des ventes
+    </h2>
+  </header>-->
+  <!-- Conteneur principal -->
+  <div class="d-flex justify-content-between flex-column w-100" style="gap: 15px;">
+
+      <!-- Première ligne : Recherche + Statistiques -->
+  <!--<div class="d-flex justify-content-between align-items-center">-->
+        <!-- Formulaire de recherche 
+        <form (submit)="onFormSubmit($event)" 
+              class="d-flex align-items-center gap-2 flex-nowrap" 
+              style="flex: 1 1 auto;">
+          <div class="form-inline d-flex align-items-center gap-2">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Type (Oeuf, Viande, Lait)"
+              [(ngModel)]="searchCriteria.produit"
+              name="produit"
+              (ngModelChange)="onSearchInputChange()"
+              style="width: 180px;" />
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="2025 ou 24/04/2025"
+              [(ngModel)]="searchCriteria.date"
+              name="date"
+              (keydown)="onDateKeydown($event)"
+              (ngModelChange)="onSearchInputChange()"
+              style="width: 180px;" />
+          
+              <button type="submit" class="btn btn-primary px-1 py-1">
+                <i class="fas fa-search me-1"></i> Rechercher
+              </button>
+              
+          </div>
+        </form>-->
+
+        <!-- Cartes de statistiques -->
+    <!--<div class="d-flex align-items-center" style="gap: 12px;">
+      <div *ngFor="let stat of stats"
+          class="d-flex flex-column justify-content-center align-items-center text-center px-2 py-1"
+          style="border: 1px solid #056399; border-radius: 8px; width: 130px; height: 70px; background-color: #f9f9f9;">
+        
+        <div class="fw-bold" style="color: #056399; font-size: 0.9rem; line-height: 1.2;">
+          {{ stat.produit }}
+        </div>
+        
+        <span class="badge mt-1" style="background-color: #056399; color: white; border-radius: 4px; padding: 3px 6px; font-size: 0.8rem;">
+          {{ stat.quantite }} {{ stat.unite }}
+        </span>
+        
+        <div style="color:#056399; font-size: 0.8rem; font-weight: bold; line-height: 1.2;">
+          {{ stat.montant_total }} Ar
+        </div>
+        
+      </div>
+    </div>-->
+  </div>
+
+
+  <!-- Deuxième ligne : Chiffre d'affaires + Bouton -->
+    <!--<div class="d-flex justify-content-end align-items-center gap-3">-->
+      <!-- Chiffre d'affaires -->
+      <!--<div class="d-flex flex-column justify-content-center align-items-center text-center px-2 py-1"
+          style="min-width: 120px;">
+        <div class="fw-bold mb-1" style="background-color:#056399; color: white; font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; font-size: 15px;">
+          Chiffre d'Affaires   : {{ montantTotalGlobal }} Ar
+        </div>
+        <span class="badge" style="background-color: #2c3e50; color: white; border-radius: 4px; padding: 3px 6px; font-size: 0.8rem;">
+        </span>
+      </div>-->
+
+          <!-- Bouton PDF -->
+          <!--<button (click)="genererPDF()" class="btn btn-primary">
+            <i class="bi bi-file-earmark-pdf"></i> Générer PDF
+          </button>-->
+        
+        <!-- Bouton d'ajout -->
+        <!--<button (click)="openModal()" class="btn btn-success" >
+          <i class="bi bi-plus-circle"></i> nouvelle vente
+        </button>
+    </div>
+  </div>-->
+
+
+
+  
+
+<!--<div class="table-container">
+  <table class="table table-striped table-bordered mt-3">
+    <thead class="table-dark text-center">
+      <tr>
+        <th style="width: 10%;">ID</th>
+        <th style="width: 15%;">produit</th>
+        <th style="width: 15%;">quantité</th>
+        <th style="width: 15%;">unité</th>
+        <th style="width: 15%;">Prix_unitaire</th>
+        <th style="width: 15%;">Montant_total</th>
+        <th style="width: 20%;">Date</th>
+        <th style="width: 20%;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let vente of venteArray | paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center">
+        <td>{{ vente.id }}</td>
+        <td>{{ vente.produit }}</td>
+        <td>{{ vente.quantite }}</td>
+        <td>{{ vente.unite }}</td>
+        <td>{{ vente.Prix_unitaire }} Ar</td>
+        <td>{{ vente.montant_total }} Ar</td>
+        <td>{{ vente.date | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <div class="d-flex flex-nowrap" style="gap: 4px">
+            <button class="btn btn-primary btn-sm text-nowrap me-1" (click)="RecupereData(vente)">
+              <i class="bi bi-pencil"></i><span class="ms-1">Modifier</span>
+            </button>
+            <button class="btn btn-danger btn-sm text-nowrap" (click)="ouvrirConfirmationSuppression(vente.id)">
+              <i class="bi bi-trash"></i><span class="ms-1">Supprimer</span>
+            </button>
+            <button class="btn btn-success btn-sm text-nowrap" (click)="genererPDFVente(vente)" style="background-color: #72BF78">
+              <i class="bi bi-file-earmark-pdf" ></i><span class="ms-1">PDF</span>
+            </button>
+          </div>
+        </td>
+      </tr>-->
+
+     
+
+      <!-- Aucune donnée -->
+      <!--<tr *ngIf="venteArray.length === 0">
+        <td colspan="8" class="text-center text-muted">Aucune vente trouvée</td>
+      </tr>
+    </tbody>
+  </table>
+</div>-->
+
+  <!-- Modal pour ajout/modification -->
+  <div class="modal advanced-modal" #formModal tabindex="-1" aria-hidden="true" 
+  style="background-color: transparent; pointer-events: none; z-index: 1060;">
+<div class="modal-dialog modal-lg" style="pointer-events: auto; z-index: 1061;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="formModalLabel" style="color: #ffffff;">
+            <i [ngClass]="id ? 'bi bi-pencil-square' : 'bi bi-plus-circle'" style="color: #ffffff;"></i> {{ id ? 'Modifier vente' : 'Ajouter vente' }}
+          </h5>
+          <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fermer" style="color: #ffffff;"></button>
+        </div>
+        <form #productionForm="ngForm" (ngSubmit)="ajout_vente()"> 
+
+    <!-- Produit -->
+<div class="form-group">
+  <label for="produit">Produit*</label>
+  <select class="form-control" id="produit" 
+          [(ngModel)]="produit" 
+          name="produit" 
+          required
+          (ngModelChange)="onProduitChange()"> <!-- Changement ici -->
+    <option value="">-- Sélectionner --</option>
+    <option value="Oeuf">Oeuf</option>
+    <option value="Viande de porc">Viande de Porc</option>
+    <option value="Lait">Lait</option>
+  </select>
+</div>
+
+<div class="form-group">
+  <label for="quantite">Quantité*</label>
+  <input type="number" 
+         class="form-control" 
+         id="quantite" 
+         [(ngModel)]="quantite" 
+         name="quantite" 
+         required 
+         min="0" 
+         [max]="availableQuantity"
+         (ngModelChange)="checkQuantity()">
+  
+  <small class="text-muted" *ngIf="availableQuantity !== undefined">
+    Quantité disponible: {{ availableQuantity }} {{ getUniteForProduit(produit) }}
+    <span *ngIf="id"> (Quantité actuelle: {{ originalQuantite }})</span>
+  </small>
+  <small class="text-danger" *ngIf="showQuantityError">
+    La quantité demandée dépasse le stock disponible!
+  </small>
+</div>
+          <!-- Unité -->
+          <div class="form-group">
+            <label for="unite">Unité*</label>
+            <select class="form-control" id="unite" [(ngModel)]="unite" name="unite" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="Oeufs" *ngIf="produit === 'Oeuf'">Oeufs</option>
+              <option value="Kilogrammes" *ngIf="produit === 'Viande de porc'">Kilogrammes</option>
+              <option value="Litres" *ngIf="produit === 'Lait'">Litres</option>
+            </select>
+          </div>
+
+         <!-- Prix_unitaire -->
+<div class="form-group">
+  <label for="Prix_unitaire">Prix_unitaire</label>
+  <div class="d-flex align-items-center">
+    <select class="form-control" id="prix_unitaire" [(ngModel)]="Prix_unitaire" name="prix_unitaire" required>
+      <option value="">-- Sélectionner --</option>
+      <option value="600" *ngIf="produit === 'Oeuf'">600</option>
+      <option value="16000" *ngIf="produit === 'Viande de porc'">16000</option>
+      <option value="3000" *ngIf="produit === 'Lait'">3000</option>
+    </select>
+    <span class="ms-2">Ar</span>
+  </div>
+</div>
+
+<!-- Montant total -->
+<div class="form-group">
+  <label for="montant_total">Montant total</label>
+  <div class="d-flex align-items-center">
+    <input type="number" class="form-control" id="montant_total" [value]="calculMontantTotal()" readonly>
+    <span class="ms-2">Ar</span>
+  </div>
+</div>
+
+
+
+          <!-- Date -->
+          <div class="form-group">
+            <label for="date">Date*</label>
+            <input type="date" class="form-control" id="date" [(ngModel)]="dateInput" name="date" required [max]="maxDate">
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary me-2" (click)="resetForm()">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="productionForm.invalid">{{ id ? 'Modifier' : 'Ajouter' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="d-flex justify-content-between card-header py-3">
+      <h6 class="title-table m-0 font-weight-bold">Régistre des ventes</h6>
+      <h6 (click)="openModal()" class="nouveau m-0 font-weight-bold text-decoration-underline">nouveau</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                      <th style="width: 5%;">Id</th>
+                      <th style="width: 25%;">Produit</th>
+                      <th style="width: 10%;">Quantité</th>
+                      <th style="width: 10%;">Unité</th>
+                      <th style="width: 10%;">Prix unitaire</th>
+                      <th style="width: 10%;">Montant total</th>
+                      <th style="width: 10%;">Date</th>
+                      <th style="width: 20%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let vente of venteArray | paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center">
+                    <td>{{ vente.id }}</td>
+                    <td>{{ vente.produit }}</td>
+                    <td>{{ vente.quantite }}</td>
+                    <td>{{ vente.unite }}</td>
+                    <td>{{ vente.Prix_unitaire }} Ar</td>
+                    <td>{{ vente.montant_total }} Ar</td>
+                    <td>{{ vente.date | date:'dd/MM/yyyy' }}</td>
+                    <td>
+                      <div class="d-flex justify-content-center" style="gap: 4px">
+                        <a class="text-nowrap me-2" (click)="RecupereData(vente)">
+                          <i class="bi bi-pencil-square text-dark opacity-60 cursor-pointer"></i>
+                        </a>
+                        <a class="text-nowrap me-2" (click)="ouvrirConfirmationSuppression(vente.id)">
+                          <i class="bi bi-trash text-danger cursor-pointer"></i>
+                        </a>
+                        <a class="text-nowrap" (click)="genererPDFVente(vente)">
+                          <i class="bi bi-file-earmark-pdf text-info cursor-pointer" ></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <pagination-controls
+      (pageChange)="currentPage = $event"
+      previousLabel="Previous"
+      nextLabel="Next">
+    </pagination-controls>
+  </div>
+
+  <!-- Modal de succès -->
+  <div class="modal" #successModal id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="successModalLabel"><i class="bi bi-check-circle-fill me-3" ></i>Succès</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+          <p id="successMessage">{{ successMessage }}</p>
+        </div>
+        <div class="modal-footer justify-content-end">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal" (click)="closeSuccessModal()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmation suppression -->
+  <div class="modal fade" #confirmDeleteModal id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-danger">
+        <div class="modal-header bg-danger text-white">
+          <i class="bi bi-trash-fill me-2"></i>
+          <h5 class="modal-title">Confirmation de suppression</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+         
+           
+            <p >Êtes-vous sûr de vouloir supprimer cette vente ?</p>
+            
+         
+        </div>
+        <div class="modal-footer justify-content-end">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-danger" (click)="supprimerVente()">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+

@@ -1,0 +1,265 @@
+<!-- Charger Bootstrap Icons (nécessaire pour les icônes "bi") -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Font Awesome (si vous en avez besoin pour d'autres icônes) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div id="alertContainer"></div>
+<!--<div class="page-container">
+    <header>
+        <h2 class="title-header" >
+           Ration alimentaire
+        </h2>
+      
+    </header>
+</div>-->
+                  
+ 
+<!-- Conteneur global ajusté -->
+<div class="d-flex justify-content-between align-items-start flex-nowrap w-100" style="gap: 10px;">
+  
+  <!-- Formulaire de recherche -->
+   <!-- Formulaire de recherche 
+ <form (ngSubmit)="rechercherRations()" #searchForm="ngForm">
+
+ <div class="form-inline">
+  <input 
+  type="text" 
+  class="form-control" 
+  placeholder="Nom de l'aliment" 
+  [(ngModel)]="searchCriteria.aliment_nom"
+  (input)="rechercherRations()"
+  (input)="onSearchInputChange()"
+  name="aliment_nom"
+  style="width: 200px;" />
+<input 
+  type="date" 
+  class="form-control" 
+  placeholder="jj/mm/aaaa" 
+  [(ngModel)]="searchCriteria.date"
+  (input)="rechercherRations()"
+   (input)="onSearchInputChange()"
+  name="date"
+  style="width: 200px;" />
+     <button type="submit" class="btn btn-primary">
+         <i class="fas fa-search me-1"></i> Rechercher
+     </button>
+ </div>
+</form>-->
+<!-- Bouton d'ajout -->
+</div>
+<!--<div class="d-flex justify-content-end mt-2 gap-2">
+  <button (click)="openModal()" class="btn btn-success">
+    <i class="bi bi-plus-circle"></i> nouvelle ration
+  </button>
+</div>-->
+
+
+
+
+<div class="table-container">
+    <!--<table class="table table-striped table-bordered mt-2">
+        <thead class="table-secondary text-center">
+          <tr>
+            <th style="width: 8%;">ID</th>
+            <th style="width: 20%;">Type Animal</th>
+            <th style="width: 10%;">Aliment</th>
+            <th style="width: 10%;">Date Consommation</th>
+            <th style="width: 15%;">Quantité Consommée</th>
+            <th style="width: 15%;">Montant Total</th>
+            <th style="width: 15%;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ration of rations |paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center" class="text-center">
+            <td>{{ ration.id }}</td>
+            <td>{{ ration.type_animal }}</td>
+            <td>{{ ration.aliment_nom }}</td>
+            <td>{{ ration.date_consommation | date:'dd/MM/yyyy' }}</td>
+            <td>{{ ration.quantite_consommee  }}</td>
+            <td>{{ ration.montant_total  }} Ar</td>
+            <td class="d-flex align-items-center">
+              <button class="btn btn-primary d-flex align-items-center me-2" (click)="onModifier(ration)">
+                <i class="fas fa-edit me-1"></i> <span>Modifier</span>
+              </button>
+              <button class="btn btn-danger  d-flex align-items-center" (click)="ouvrirConfirmationSuppression(ration.id)">
+                <i class="bi bi-trash me-1"></i> <span>Supprimer</span>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="rations.length === 0">
+            <td colspan="7" class="text-center text-muted">Aucune ration disponible</td>
+          </tr>
+        </tbody>
+      </table>-->
+      
+  
+      
+      
+  
+
+
+<div class="modal advanced-modal" #formModal tabindex="-1" aria-hidden="true"
+     style="background-color: transparent; pointer-events: none; z-index: 1055;">
+  <div class="modal-dialog modal-lg" style="pointer-events: auto;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="formModalLabel">
+          <i [ngClass]="modeEdition ? 'bi bi-pencil-square' : 'bi bi-plus-circle'"></i>
+          {{ modeEdition ? 'Modifier la ration' : 'Ajout de ration' }}
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fermer"></button>
+      </div>
+
+      <form #alimentForm="ngForm" (ngSubmit)="ajouterRation()">
+        <!-- Nouveau champ pour sélectionner l'animal -->
+        <div class="form-group">
+          <label for="animal">Animal*</label>
+          <select class="form-control" id="animal" name="animal" required [(ngModel)]="type_animal_id">
+            <option value="">-- Sélectionner un animal --</option>
+            <option *ngFor="let animal of animaux" [value]="animal.animalId">
+              {{ animal.type }} - {{ animal.race }} ({{ animal.statut }})
+            </option>
+          </select>
+        </div>
+      
+        <!-- Champ existant pour l'aliment modifié pour la ration -->
+        <div class="form-group">
+          <label for="aliment">Aliment*</label>
+          <select class="form-control" id="aliment" name="aliment" required 
+                  [(ngModel)]="aliment_id"
+                  (change)="verifierStockDisponible()">
+            <option value="">-- Sélectionner --</option>
+            <option *ngFor="let a of alimentsAvecStock" [value]="a.id">
+              {{ a.nom }} (Stock actuel: {{ a.stock }} {{ a.unite }})
+            </option>
+          </select>
+        </div>
+      
+        <!-- Champ quantitée pour correspondre à l'API -->
+        <div class="form-group">
+          <label for="quantite">Quantité consommée*</label>
+          <input type="number" class="form-control" id="quantite" name="quantite"
+                 required min="0.01" step="0.01" 
+                 [(ngModel)]="quantite_consommee"
+                 (input)="verifierStockDisponible()"
+                 (change)="verifierStockDisponible()"
+                 [class.is-invalid]="erreurStock">
+          
+          <!-- Message d'erreur -->
+          <div *ngIf="erreurStock" class="invalid-feedback">
+            {{ erreurStock }}
+          </div>
+        </div>
+      
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary me-2" (click)="resetForm()">Annuler</button>
+          <button type="submit" class="btn btn-primary" [disabled]="alimentForm.invalid">
+            {{ rationId ? 'Modifier' : 'Ajouter' }}  ration
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="card shadow mb-4">
+  <div class="d-flex justify-content-between card-header py-3">
+      <h6 class="title-table m-0 font-weight-bold">Ration alimentaire</h6>
+      <div class="d-flex">
+        <h6 (click)="openModal()" class="nouveau m-0 font-weight-bold text-decoration-underline">nouveau</h6>
+        <h6 [routerLink]="['/animal/aliments']" class="retour m-0">retour</h6>
+      </div>
+  </div>
+  <div class="card-body">
+      <div class="table-responsive">
+          <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+              <thead>
+                  <tr>
+                    <th style="width: 8%;">ID</th>
+                    <th style="width: 20%;">Type Animal</th>
+                    <th style="width: 10%;">Aliment</th>
+                    <th style="width: 10%;">Date Consommation</th>
+                    <th style="width: 15%;">Quantité Consommée</th>
+                    <th style="width: 15%;">Montant Total</th>
+                    <th style="width: 15%;">Actions</th>
+                  </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let ration of rations |paginate: { itemsPerPage: 5, currentPage: currentPage }" class="text-center" class="text-center">
+                  <td>{{ ration.id }}</td>
+                  <td>{{ ration.type_animal }}</td>
+                  <td>{{ ration.aliment_nom }}</td>
+                  <td>{{ ration.date_consommation | date:'dd/MM/yyyy' }}</td>
+                  <td>{{ ration.quantite_consommee  }}</td>
+                  <td>{{ ration.montant_total  }} Ar</td>
+                  <td class="text-nowrap">
+                    <div class="d-flex justify-content-center">
+                      <a class="text-nowrap me-4" (click)="onModifier(ration)">
+                        <i class="bi bi-pencil-square cursor-pointer"></i>
+                      </a>
+                      <a class="text-nowrap " (click)="ouvrirConfirmationSuppression(ration.id)">
+                        <i class="bi bi-trash text-danger cursor-pointer"></i>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    previousLabel="Previous"
+    nextLabel="Next">
+  </pagination-controls>
+</div>
+
+
+<!-- Boîte de dialogue de succès -->
+<div class="modal" #successModal id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="successModalLabel"><i class="bi bi-check-circle-fill me-3" ></i>Succès</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+        <div class="modal-body text-center">
+  <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+  <p *ngIf="successMessage">{{ successMessage }}</p>
+</div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal" (click)="closeSuccessModal()" >OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Confirmation de la suppression -->
+<div class="modal fade" #confirmDeleteModal id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white">
+        <i class="bi bi-trash-fill me-2"></i>
+        <h5 class="modal-title">Confirmation de suppression</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p>Êtes-vous sûr de vouloir supprimer cette ration ?</p>
+      </div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="supprimerRation()" >Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+
+
+

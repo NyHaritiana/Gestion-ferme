@@ -1,0 +1,86 @@
+<div class="form-container">
+  <h2>{{ animalId ? 'Modifier Animal' : 'Ajouter Animal' }}</h2>
+
+  <form #animalForm="ngForm" (ngSubmit)="ajout_Animal()" novalidate>
+    <!-- Type -->
+    <div class="form-group">
+      <label for="type">Type*</label>
+      <select class="form-control" id="type" [(ngModel)]="type" name="type" required>
+        <option value="">-- Sélectionner --</option>
+        <option value="Zébu">Zébu</option>
+        <option value="Volaille">Volaille</option>
+        <option value="Porcelin">Porcelin</option>
+      </select>
+    </div>
+
+    <!-- Race -->
+    <div class="form-group">
+      <label for="race">Race*</label>
+      <select class="form-control" id="race" [(ngModel)]="race" name="race" required>
+        <option value="">-- Sélectionner --</option>
+        <ng-container *ngIf="type === 'Volaille'">
+          <option value="Poule pondeuse">Poule pondeuse</option>
+          <option value="Poule chair">Poule chair</option>
+          <option value="Dinde">Dinde</option>
+        </ng-container>
+        <ng-container *ngIf="type === 'Zébu'">
+          <option value="Zébu africain">Zébu africain</option>
+          <option value="Zébu indien">Zébu indien</option>
+        </ng-container>
+        <ng-container *ngIf="type === 'Porcelin'">
+          <option value="Large White">Large White</option>
+          <option value="Landrace">Landrace</option>
+        </ng-container>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="dateNaissance">Date de Naissance*</label>
+      <input type="date" class="form-control" id="dateNaissance" 
+             [(ngModel)]="dateNaissanceInput"
+             (change)="onDateChange()"
+             name="dateNaissance" 
+             required
+             [max]="maxDate">
+      <small class="text-muted">
+        Date sélectionnée: {{ dateNaissanceInput | date: 'dd/MM/yyyy' }}
+      </small>
+    </div>
+
+    <!-- Sexe -->
+    <div class="form-group">
+      <label>Sexe*</label>
+      <div class="radio-group">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="male" 
+                 value="M" [(ngModel)]="sexe" name="sexe" required>
+          <label class="form-check-label" for="male">Mâle</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="female" 
+                 value="F" [(ngModel)]="sexe" name="sexe" required>
+          <label class="form-check-label" for="female">Femelle</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statut -->
+    <div class="form-group">
+      <label for="statut">Statut*</label>
+      <select class="form-control" id="statut" [(ngModel)]="statut" name="statut" required>
+        <option value="">-- Sélectionner --</option>
+        <option value="Vivant">Vivant</option>
+        <option value="Malade">Malade</option>
+        <option value="Abattu">Abattu</option>
+        <option value="Décédé">Décédé</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Annuler</button>
+      <button type="submit" class="btn btn-primary" [disabled]="animalForm.invalid">
+        {{ animalId ? 'Modifier' : 'Ajouter' }}
+      </button>
+    </div>
+  </form>
+</div>

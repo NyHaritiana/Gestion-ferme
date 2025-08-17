@@ -1,0 +1,96 @@
+<div class="home-container">
+    <!-- Bannière de bienvenue -->
+    <div class="welcome-banner bg-light-green rounded-3 p-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <h2 class="fw-bold mb-3">
+            <i class="bi bi-house-heart" style="color: white;"></i> Bienvenue dans votre système de Gestion d'une ferme
+          </h2>
+          <p class="lead mb-0" style="color: white; font-weight: 500;">
+            Gérez efficacement votre production animale avec des outils spécialisés pour suivre 
+            vos animaux, leur production quotidienne, leur santé , alimentation et vos ventes.
+          </p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Conteneur des cartes avec défilement horizontal -->
+    <div class="cards-scroll-container mb-4">
+      <div class="d-flex overflow-auto pb-3">
+        <!-- Carte Animaux -->
+        <div class="card module-card flex-shrink-0 me-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <h3 class="h5 mb-0">Animaux</h3>
+            </div>
+            <p class="text-muted">
+              Gestion complète de votre cheptel (porcs, volailles, boeufs) 
+            </p>
+            <a [routerLink]="['/animal/liste']" class="btn btn-sm btn-outline-primary w-100 mt-2">
+              <i class="bi bi-arrow-right"></i> Accéder
+            </a>
+          </div>
+        </div>
+  
+        <!-- Carte Production Journalière -->
+        <div class="card module-card flex-shrink-0 me-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <h3 class="h5 mb-0">Production</h3>
+            </div>
+            <p class="text-muted">
+              Saisie et analyse des productions quotidiennes (œufs, poids, etc.)
+            </p>
+            <a [routerLink]="['/animal/productionJournaliere']" class="btn btn-sm btn-outline-warning w-100 mt-2">
+              <i class="bi bi-arrow-right"></i> Accéder
+            </a>
+          </div>
+        </div>
+  
+        <!-- Carte Ventes -->
+        <div class="card module-card flex-shrink-0 me-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <h3 class="h5 mb-0">Ventes</h3>
+            </div>
+            <p class="text-muted">
+              Gestion  commerciales et suivi du chiffre d'affaires
+            </p>
+            <a class="btn btn-sm btn-outline-info w-100 mt-2" [routerLink]="['/ventes']">
+              <i class="bi bi-arrow-right"></i> Accéder
+            </a>
+          </div>
+        </div>
+  
+        <!-- Carte Alimentation -->
+        <div class="card module-card flex-shrink-0 me-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <h3 class="h5 mb-0">Alimentation</h3>
+            </div>
+            <p class="text-muted">
+              Gestion des rations alimentaires et suivi des stocks de nourriture
+            </p>
+            <a class="btn btn-sm btn-outline-success w-100 mt-2" [routerLink]="['/animal/aliments']">
+              <i class="bi bi-arrow-right"></i> Accéder
+            </a>
+          </div>
+        </div>
+  
+        <!-- Carte Vaccination -->
+        <div class="card module-card flex-shrink-0 me-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <h3 class="h5 mb-0">Vaccination</h3>
+            </div>
+            <p class="text-muted">
+              Programme de vaccination et suivi sanitaire de votre élevage
+            </p>
+            <a [routerLink]="['/animal/vaccination']" class="btn btn-sm btn-outline-danger w-100 mt-2">
+              <i class="bi bi-arrow-right"></i> Accéder
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+<body class="m-0">
+  <div class="d-flex">
+    <div class="sidebar p-3 border" style="width: 220px; min-height: 100vh; position: fixed; top: 0; left: 0;">
+      <div class="sidebar-brand d-flex ">
+        <div class="sidebar-brand-text mx-3 text-xl fw-bold text-white">e-Ompy !</div> 
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/home']"><i class="fas fa-home text-gray-500 me-2"></i>Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/animal/liste']"><i class="fas fa-paw text-gray-500 me-2"></i>Animaux</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/animal/productionJournaliere']"><i class="fas fa-glass-whiskey text-gray-500 me-2"></i>Production</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/ventes']"><i class="fas fa-shopping-cart text-gray-500 me-2"></i>Ventes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/animal/aliments']"><i class="fas fa-concierge-bell text-gray-500 me-2"></i>Alimentations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/animal/vaccination']"><i class="fas fa-syringe text-gray-500 me-2"></i>Vaccination</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex-grow-1" style="margin-left: 220px;">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
+        <div class="container-fluid">
+          <form class="d-none d-sm-inline-block form-inline my-2 my-md-0 mw-100 navbar-search">
+            <div class="input-group">
+              <input type="text" class="form-control bg-light border-0 small" placeholder="Rechercher..."
+                aria-label="Search">
+              <button class="btn btn-search px-3" type="button">
+                <i class="fas fa-search fa-sm"></i>
+              </button>
+            </div>
+          </form>          
+          <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-items">
+                <a class="nav-links d-flex align-items-center justify-content-center" href="#">
+                  <div class="btn-search rounded-circle text-white" 
+                       style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-person" style="font-size: 1.2rem;"></i>
+                  </div>
+                </a>
+              </li>
+                           
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <main class="p-4 bg-surface-secondary min-vh-100">
+          <div class="card-body">
+            <router-outlet></router-outlet>
+          </div>
+      </main>
+    </div>
+  </div>
+</body>

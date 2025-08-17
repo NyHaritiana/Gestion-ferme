@@ -1,0 +1,178 @@
+/* Style global */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2{
+  text-align: center;
+  color: #f7be05;
+}
+
+
+/* Formulaire */
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* espace entre les éléments */
+  flex-wrap: wrap; /* pour qu’il passe à la ligne si l’écran est petit */
+}
+
+.form-inline input {
+  width: 200px;
+  border: 2px solid #056399;
+  color: #056399;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+
+/* Boutons */
+.btn-primary {
+  background-color: #056399;
+  border-color: #056399;
+}
+
+.btn-primary:hover {
+  background-color: #035381;
+  border-color: #044c75;
+}
+
+.btn-success {
+  background-color: #056399;
+}
+
+/* Tableau */
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.title-table {
+  color: #585858;
+}
+.nouveau:hover{
+  color: #f7be05;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+ 
+}
+
+.table th {
+  background-color: #d8d8d8;
+  color: rgba(71, 71, 71, 0.753);
+  padding: 12px;
+  text-align: left;
+  width: 200px;
+  font-size: 13px;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  color: #585858c0;
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.table th {
+  text-align: center;
+}
+
+
+.table tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Statistiques */
+.badge {
+  padding: 5px 10px;
+  border-radius: 50px;
+  font-weight: 500;
+}
+.modal-header {
+  background-color: #056399;
+}
+button.btn.btn-success {
+  background-color: #056399 !important;
+  color: white !important;
+}
+
+button.btn.btn-success:hover {
+  background-color: #056399 !important;
+  color: white !important;
+  font-size: 15px;
+}
+button.btn.btn-primary {
+  background-color: #056399 !important;
+  color: white !important;
+}
+
+button.btn.btn-primary:hover {
+  background-color: #056399 !important;
+  color: white !important;
+}
+button.btn.btn-danger {
+  color: white !important;
+}
+
+button.btn.btn-danger:hover {
+  color: white !important;
+}
+
+/* Champ de recherche  */
+.form-control-search {
+  width: 200px;
+  border: 2px solid #056399;
+  color: #056399;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .d-flex.flex-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .form-inline input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .modal-header {
+    background-color: #056399;
+  }
+  button.btn.btn-success {
+    background-color: #056399 !important;
+    color: white !important;
+  }
+  
+  button.btn.btn-success:hover {
+    background-color: #056399 !important;
+    color: white !important;
+  }
+  
+  
+
+
+}

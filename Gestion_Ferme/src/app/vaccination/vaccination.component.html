@@ -1,0 +1,232 @@
+<div class="page-container">
+  <!--<header class="border-success-8">
+    <h3 class="title-header">
+        Registre des vaccinations
+    </h3>
+  </header>-->
+                              
+                              
+  <!--<form (ngSubmit)="rechercherVaccination()" style="margin-top: 30px;">
+    <div class="search-fields">
+      <div class="form-inline">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Type d'animal (Zébu, Volaille...)" 
+          [(ngModel)]="searchCriteria.type"
+          (input)="onSearchInputChangeVaccin()"
+          name="type">
+
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Année (ex: 2024)" 
+          [(ngModel)]="searchCriteria.annee"
+          (input)="onSearchInputChangeVaccin()"
+          name="annee"
+          min="2000"
+          max="2030"
+          #anneeInput="ngModel"
+          (keydown)="$event.key !== 'Enter' && $event.stopPropagation()">
+
+        <button type="submit" class="btn btn-primary ml-2">
+          <i class="fas fa-search"></i> Rechercher
+        </button>
+      </div>
+
+      <div *ngIf="showMessage" class="alert alert-{{messageType}} fixed-top mx-auto mt-3" style="width: fit-content;">
+        {{messageText}}
+      </div>
+    </div>
+  </form>-->
+  
+    <!--<div class="d-flex justify-content-end mb-3">
+      <button (click)="openModal()" class="btn btn-primary">
+          <i class="bi bi-plus-circle"></i> nouvelle vaccination
+      </button>
+    </div>-->
+    
+  
+  <!--<table class="table table-striped table-bordered mt-sm-1" style="table-layout: fixed; width: 100%">
+    <thead class="table-dark">
+      <tr>
+        <th style="width: 15%">ID Vaccin</th>
+        <th style="width: 15%">Type animal</th>
+        <th style="width: 10%">Dernière vacc.</th>
+        <th style="width: 10%">Proch. vacc.</th>
+        <th style="width: 15%">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let vaccin of vaccinationArray | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+        <td>{{ vaccin.idVaccin }}</td>
+        <td>{{ vaccin.typeAnimal }}</td>  -->  
+        <!-- Par : -->
+        <!--<td class="text-nowrap">{{ vaccin.dateDernierVaccin | date:'dd/MM/yyyy' }}</td>
+        <td class="text-nowrap">{{ vaccin.dateVaccinSuivant | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <div class="d-flex flex-nowrap gap-1">
+            <button class="btn btn-primary btn-sm py-1 px-2 text-nowrap" (click)="RecupereData(vaccin)">
+              <i class="bi bi-pencil-fill"></i> Modifier
+            </button> -->
+            <!-- Ce bouton définit l’ID à supprimer et ouvre la modal -->
+            <!-- Ce bouton définit l’ID à supprimer et ouvre la modal -->
+            <!--<button class="btn btn-danger" (click)="openDeleteConfirmModal(vaccin.idVaccin)">
+              <i class="bi bi-trash"></i> Supprimer
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>-->
+  
+  
+  
+    <div class="modal" #formModal tabindex="-1" aria-hidden="true" style="background-color: transparent; pointer-events: none;">
+    <div class="modal-dialog modal-lg modal-dialog-centered" >
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="formModalLabel">
+            <i [ngClass]="isEditMode ? 'bi bi-pencil-square' : 'bi bi-plus-circle'"></i> {{ isEditMode ? 'Modifier vaccination' : 'Ajouter vaccination' }}
+
+          </h5>
+          <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fermer"></button>
+        </div>
+        <form #VaccinForm="ngForm" (ngSubmit)="isEditMode ? modifierVaccination() : ajouterVaccination()">
+
+          <!-- Type -->
+          <div class="form-group">
+            <label for="typeAnimal">Type Animal*</label>
+            <select class="form-control" id="typeAnimal" [(ngModel)]="typeAnimal" name="typeAnimal" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="Zébu">Zébu</option>
+              <option value="Volaille">Volaille</option>
+              <option value="Porcelin">Porcelin</option>
+            </select>
+          </div>
+  
+          <!-- Date dernier vaccin -->
+          <div class="form-group">
+            <label for="dateDernierVaccin">Date du dernier vaccin*</label>
+            <input type="date" class="form-control" id="dateDernierVaccin" [(ngModel)]="dateDernierVaccinInput" (change)="onDateChange()" name="dateDernierVaccin" required >
+            <small class="text-muted">Date sélectionnée: {{ dateDernierVaccin | date: 'dd/MM/yyyy' }}</small>
+          </div>
+  
+          <!-- Date suivant vaccin -->
+          <div class="form-group">
+            <label for="dateVaccinSuivant">Date de la prochaine vaccination</label>
+            <input type="date" class="form-control" id="dateVaccinSuivant" [value]="dateVaccinSuivantInput" readonly>
+          </div>
+  
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="resetForm()">Annuler</button>
+            <!-- Laissez tout le code existant inchangé sauf le bouton Submit -->
+            <button type="submit" class="btn btn-primary" 
+            [disabled]="VaccinForm.invalid"
+            >
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+            </button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card shadow mb-4">
+    <div class="d-flex justify-content-between card-header py-3">
+      <h6 class="title-table m-0 font-weight-bold">Régistre des vaccinations</h6>
+      <h6 (click)="openModal()" class="nouveau m-0 font-weight-bold text-decoration-underline">nouveau</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                      <th style="width: 10%">ID Vaccin</th>
+                      <th style="width: 15%">Type animal</th>
+                      <th style="width: 20%">Dernière vacc.</th>
+                      <th style="width: 20%">Proch. vacc.</th>
+                      <th style="width: 10%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let vaccin of vaccinationArray | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+                    <td>{{ vaccin.idVaccin }}</td>
+                    <td>{{ vaccin.typeAnimal }}</td> 
+                    <!-- Par : -->
+                    <td class="text-nowrap">{{ vaccin.dateDernierVaccin | date:'dd/MM/yyyy' }}</td>
+                    <td class="text-nowrap">{{ vaccin.dateVaccinSuivant | date:'dd/MM/yyyy' }}</td>
+                    <td>
+                      <div class="d-flex justify-content-center">
+                        <a class="text-nowrap me-4" (click)="RecupereData(vaccin)">
+                          <i class="bi bi-pencil-square cursor-pointer"></i>
+                        </a>
+                        <!-- Ce bouton définit l’ID à supprimer et ouvre la modal -->
+                        <a class="text-nowrap" (click)="openDeleteConfirmModal(vaccin.idVaccin)">
+                          <i class="bi bi-trash text-danger cursor-pointer"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <pagination-controls
+      (pageChange)="currentPage = $event"
+      previousLabel="Previous"
+      nextLabel="Next">
+    </pagination-controls>
+  </div>
+
+
+  
+      <!-- Boîte de dialogue de succès -->
+<div class="modal" #successModal id="successModal" tabindex="-1" >
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="successModalLabel"><i class="bi bi-check-circle-fill me-3" ></i>Succès</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeSuccessModal()" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body text-center">
+        <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+        <p>{{ successMessage }}</p>
+      </div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-success" (click)="closeSuccessModal()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Boîte de dialogue de confirmation de suppression -->
+ <!-- Modal de confirmation suppression -->
+ <div class="modal fade" #confirmDeleteModal id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white">
+        <i class="bi bi-trash-fill me-2"></i>
+        <h5 class="modal-title">Confirmation de suppression</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p>Êtes-vous sûr de vouloir supprimer cette vaccination ?</p>
+      </div>
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">Supprimer</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+  
+  
+  
+  
+  
+  

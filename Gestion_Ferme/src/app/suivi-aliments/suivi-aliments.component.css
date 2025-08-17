@@ -1,0 +1,510 @@
+/* Webpixels CSS */
+/* Utility and component-centric Design System based on Bootstrap for fast, responsive UI development */
+/* URL: https://github.com/webpixels/css */
+
+@import url(https://unpkg.com/@webpixels/css@1.1.5/dist/index.css);
+
+/* Bootstrap Icons */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.4.0/font/bootstrap-icons.min.css");
+.table-responsive {
+  max-width: 100%; /* Assure que le tableau reste dans les limites de l'écran */
+  overflow-x: auto; /* Ajoute une barre de défilement horizontale si nécessaire */
+  margin-bottom: 20px; /* Ajoute un espace sous le tableau */
+}
+
+.table-nowrap {
+  white-space: nowrap; /* Évite les retours à la ligne pour que le tableau reste compact */
+}
+
+/* Applique des tailles spécifiques à chaque colonne */
+.table td {
+  padding: 0.5rem; /* Réduit les marges internes */
+  font-size: 0.9rem; /* Réduit la taille de la police */
+  white-space: normal; /* Permet les retours à la ligne */
+  word-wrap: break-word; /* Casse les mots longs si nécessaire */
+  text-align: left; /* Aligne le texte à gauche */
+}
+
+.table th {
+  text-align: center; /* Centre les en-têtes */
+}
+
+
+.table th:first-child,
+.table td:first-child {
+  width: 3%; /* Réduit la largeur de la colonne du Num_folio */
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2)
+{
+  width: 3%; /* Réduit les colonnes Nomenclature */
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 5%; /* Réduit les colonnes  Designation */
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4)
+{
+  width: 20%; /* Ajuste Description et Descriptif détaillé */
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 3%; /* Ajuste Description et Descriptif détaillé */
+}
+.table th:nth-child(6),
+.table td:nth-child(6) {
+  width: 15%; /* Ajuste Description et Descriptif détaillé */
+}
+
+.table th:last-child,
+.table td:last-child {
+  width: 10%; /* Colonne des actions */
+  text-align: center; /* Centre les boutons */
+}
+.btn {
+  padding: 0.2rem 0.4rem; /* Réduit la taille des boutons */
+  font-size: 0.8rem; /* Réduit la taille du texte des boutons */
+}
+
+i {
+  font-size: 1rem; /* Ajuste la taille des icônes */
+}
+
+.table {
+  width: 100%; /* S'assure que le tableau prend toute la largeur */
+  border-collapse: collapse; /* Réduit l'espace entre les cellules */
+}
+
+.table th, .table td {
+  padding: 0.5rem; /* Marges internes */
+  font-size: 0.9rem; /* Taille de police adaptée */
+  white-space: normal; /* Permet les retours à la ligne */
+  word-wrap: break-word; /* Casse les mots longs si nécessaire */
+  text-align: center; /* Centre le texte horizontalement */
+  vertical-align: middle; /* Centre le texte verticalement */
+}
+
+.table th {
+  background-color: #ffffff; /* Optionnel : fond pour les en-têtes */
+}
+
+
+.table-responsive {
+  overflow-x: auto; /* Ajoute une barre de défilement horizontale si nécessaire */
+}
+
+
+
+.recensement-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+  }
+  
+  
+  
+  .modal-backdrop {
+    transition: none; /* Désactive les animations si nécessaire */
+  }
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .card-container {
+    position: relative; /* Permet de positionner les éléments enfants (comme .close-btn) par rapport à ce conteneur */
+    border-radius: 15px; /* Coins arrondis */
+    padding: 30px; /* Augmenter l'espace intérieur */
+    width: 80%; /* Augmenter la largeur de la carte */
+    max-width: 1000px; /* Augmenter la largeur maximale */
+    max-height: 100%; /* Augmenter la hauteur maximale de la carte */
+    /*overflow-y: auto; /* Activer le défilement vertical si nécessaire */
+    background-color: white; /* S'assurer que l'arrière-plan est blanc */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ombre pour un meilleur style */
+}
+
+.close-btn {
+  position: absolute; /* Position absolue, mais relative au parent .card-container */
+  top: 20px; /* Ajuste la position depuis le haut du conteneur */
+  right: 20px; /* Ajuste la position depuis la droite du conteneur */
+  background-color: transparent; /* Fond transparent */
+  border: none; /* Pas de bordure */
+  font-size: 30px; /* Taille de la croix */
+  font-weight: bold; /* Gras pour la croix */
+  color: #333; /* Couleur de la croix */
+  cursor: pointer; /* Curseur pointer pour indiquer un clic */
+  z-index: 10; /* S'assurer que le bouton est au-dessus des autres contenus */
+}
+
+.close-btn:hover {
+  color: #ff0000; /* Changer la couleur au survol */
+  transform: scale(1.1); /* Effet de zoom au survol */
+}
+ 
+  .hidden {
+    display: none;
+  }
+ 
+  /* Overlay de la carte */
+.card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(15px); /* Flou accentué */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+/* Style de la carte */
+
+body{color: #000;overflow-x: hidden;height: 100%;background-repeat: no-repeat;background-size: 100% 100%}
+.card{padding: 20px 30px;margin-top: 40px;margin-bottom: 40px;border: none !important;box-shadow: 0 6px 12px 0 rgba(0,0,0,0.2)}
+.blue-text{color: #00BCD4}
+.form-control-label{margin-bottom: 0}
+input,select, textarea, button{padding: 8px 10px;border-radius: 5px !important;margin: 5px 0px;box-sizing: border-box;border: 1px solid #ccc;font-size: 18px !important;font-weight: 300}
+input:focus, textarea:focus{-moz-box-shadow: none !important;-webkit-box-shadow: none !important;box-shadow: none !important;border: 1px solid #00BCD4;outline-width: 0;font-weight: 400}
+.btn-block{text-transform: uppercase;font-size: 15px !important;font-weight: 400;height: 43px;cursor: pointer}
+.btn-block:hover{color: #fff !important}
+button:focus{-moz-box-shadow: none !important;-webkit-box-shadow: none !important;box-shadow: none !important;outline-width: 0}
+
+
+
+
+
+header {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.back-btn,
+.submit {
+ 
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px; /* Rounded buttons */
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+.back-btn:hover,
+.submit:hover {
+   /* Darker shade on hover */
+}
+
+.btn-text {
+  margin-left: 5px;
+}
+
+i.uil-navigator {
+  font-size: 1.2rem;
+}
+
+
+header {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.back-btn,
+.submit {
+ 
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px; /* Rounded buttons */
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+.back-btn:hover,
+.submit:hover {
+ 
+}
+
+.btn-text {
+  margin-left: 5px;
+}
+
+i.uil-navigator {
+  font-size: 1.2rem;
+}
+.container form button, .backBtn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 45px;
+  max-width: 200px;
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #fff;
+  border-radius: 5px;
+  margin: 25px 0;
+  background-color: #4070f4;
+  transition: all 0.3s linear;
+  cursor: pointer;
+}
+.container form .btnText{
+  font-size: 14px;
+  font-weight: 400;
+}
+form button:hover{
+  background-color: #265df2;
+}
+form button i,
+form .backBtn i{
+  margin: 0 6px;
+}
+form .backBtn i{
+  transform: rotate(180deg);
+}
+form .buttons{
+  display: flex;
+  align-items: center;
+}
+form .buttons button , .backBtn{
+  margin-right: 14px;
+}
+
+@media (max-width: 750px) {
+  .container form{
+      overflow-y: scroll;
+  }
+  .container form::-webkit-scrollbar{
+     display: none;
+  }
+  form .fields .input-field{
+      width: calc(100% / 2 - 15px);
+  }
+}
+
+@media (max-width: 550px) {
+  form .fields .input-field{
+      width: 100%;
+  }
+}
+
+
+
+.btn-close {
+  padding: 0; /* Supprime tout espace supplémentaire */
+  font-size: 0.9rem; /* Réduction de la taille du bouton */
+  line-height: 1; /* Ajuste l'espacement vertical interne */
+  background: none;
+  border: none;
+  color: #000; /* Personnalise la couleur si nécessaire */
+  cursor: pointer;
+}
+.modal-dialog {
+  position: relative;
+  margin: auto;
+  top: 20%;
+  max-width: 500px;
+  width: 90%;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-height: 80%; /* Limite la hauteur totale de la modal */
+  display: flex;
+  flex-direction: column; /* S'assure que les enfants s'alignent verticalement */
+}
+
+.modal-header {
+  padding: 0.25rem 0.5rem; /* Réduction supplémentaire du padding (haut/bas) */
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center; /* Aligne les éléments verticalement */
+  justify-content: space-between; /* Espace égal entre le titre et le bouton */
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 0.9rem; /* Taille du texte encore plus réduite */
+  font-weight: 500; /* Légèrement plus léger pour harmoniser */
+}
+
+.modal-body {
+  padding: 0.5rem; /* Réduction du padding pour diminuer la hauteur */
+  flex-grow: 1; /* Permet au contenu de prendre la hauteur disponible */
+  overflow-y: auto; /* Ajoute un défilement vertical si nécessaire */
+  max-height: 300px; /* Ajustez cette valeur pour limiter la hauteur spécifique */
+}
+
+.modal-footer {
+  padding: 0.5rem; /* Réduction du padding */
+  border-top: 1px solid #e5e5e5;
+  text-align: right;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.show {
+  display: block;
+}
+form .form-control-label {
+  font-size: 0.9rem; /* Réduction de la taille de police des labels */
+  padding-left: 5px; /* Ajustement de l'espacement */
+}
+
+form .form-control, 
+form select {
+  font-size: 0.9rem; /* Réduction de la taille de police des inputs */
+  padding: 5px 10px; /* Ajustement du padding */
+  height: 35px; /* Réduction de la hauteur */
+}
+
+form .form-group {
+  margin-bottom: 10px; /* Réduction de l'espace entre les champs */
+}
+
+form .btn {
+  font-size: 0.9rem; /* Réduction de la taille du bouton */
+  padding: 8px 15px; /* Ajustement du padding */
+}
+.btn-container {
+  margin-top: 0px;   /* Réduit l'espacement au-dessus */
+  max-width: 400px;   /* Réduction de la largeur */
+  padding: 5px;       /* Réduction des marges internes */
+}
+
+.buttons {
+  gap: 10px;           /* Espacement réduit entre les boutons */
+}
+
+.backBtn, .submit {
+  font-size: 13px;     /* Réduction de la taille du texte */
+  padding: 6px 12px;   /* Ajustement du padding */
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 0px;
+  right: 15px;
+  font-size: 24px;
+  color: #130909;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: black;
+}
+  /*Filtre de recherche:*/ .filter-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filter-container input,
+.filter-container select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.filter-container button {
+  padding: 8px 15px;
+  background-color:#72BF78;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.filter-container button:hover {
+  background-color: #83aed6;
+}
+
+.overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	backdrop-filter: blur(5px); /* flou */
+	background-color: rgba(0, 0, 0, 0.3); /* fond semi-transparent */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1050;
+  }
+  
+  .formulaire-popup {
+	width: 500px;
+	max-width: 90%;
+	border-radius: 12px;
+	animation: zoomIn 0.3s ease;
+  }
+  
+  @keyframes zoomIn {
+	from {
+	  transform: scale(0.8);
+	  opacity: 0;
+	}
+	to {
+	  transform: scale(1);
+	  opacity: 1;
+	}
+  }
+  
+  .form-control:focus {
+	border-color: #0046c8;
+	box-shadow: 0 0 0 0.2rem rgba(0, 103, 200, 0.25);
+  }
+  

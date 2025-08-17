@@ -1,0 +1,397 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/scss/bootstrap";
+
+body {
+  overflow-y: hidden;
+}
+
+.jumbotron {
+    position: relative;
+    background:none;
+}
+.jumbotron:after {
+    content : "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url(https://cdn.pixabay.com/photo/2014/01/30/01/36/girl-254708_960_720.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    opacity : 0.2;
+    z-index: -1;
+}
+/* Webpixels CSS */
+/* Utility and component-centric Design System based on Bootstrap for fast, responsive UI development */
+/* URL: https://github.com/webpixels/css */
+
+
+@import url(https://unpkg.com/@webpixels/css@1.1.5/dist/index.css);
+
+/* Bootstrap Icons */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.4.0/font/bootstrap-icons.min.css");
+@media (min-width: 768px) {
+    .avatar-parent-child {
+        display: none; /* ou d'autres styles qui pourraient cacher l'avatar */
+    }
+}
+
+.bg-yellow {
+  background-color: #FFCE56;
+}
+
+
+.btn-container {
+    position: relative; /* Nécessaire pour positionner l'infobulle par rapport à ce conteneur */
+  }
+  
+  .info-text {
+    position: absolute; /* Pour le positionner par rapport à son conteneur parent */
+    background-color: #f9f9f9; /* Couleur de fond */
+    border: 1px solid #ccc; /* Bordure */
+    padding: 10px; /* Espacement */
+    border-radius: 5px; /* Coins arrondis */
+    left: 30px; /* Ajustez cette valeur pour positionner à côté du crayon */
+    top: 0; /* Positionné en haut par rapport à l'élément */
+    z-index: 1000; /* Assure que le texte est au-dessus d'autres éléments */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Ombre pour effet 3D */
+  }
+  
+  .info-item {
+    display: inline-block; /* Pour que l'élément soit cliquable */
+    padding: 5px 10px; /* Espacement intérieur */
+    border-radius: 5px; /* Coins arrondis */
+    color: #007bff; /* Couleur du texte */
+    cursor: pointer; /* Indique que c'est cliquable */
+    transition: background-color 0.3s; /* Transition pour effet de survol */
+  }
+  
+  .info-item:hover {
+    background-color: #e9ecef; /* Couleur de fond au survol */
+  }
+  
+  
+/* Le fond semi-transparent de la modale */
+.modal {
+  display: none; /* Masqué par défaut */
+  position: fixed; /* Reste en place lors du défilement */
+  z-index: 1; /* S'assure que la modale soit au-dessus des autres éléments */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Active le défilement si nécessaire */
+  background-color: rgb(0, 0, 0); /* Fond sombre */
+  background-color: rgba(0, 0, 0, 0.4); /* Fond semi-transparent */
+}
+
+/* Le contenu de la modale */
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+/* Le bouton de fermeture (×) */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Le champ de saisie */
+#categoryInput {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Le bouton de sauvegarde */
+#saveCategoryBtn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 20px;
+  background-color:  #0056b3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#saveCategoryBtn:hover {
+  background-color:  #0056b3;
+}
+
+/* Style pour le modal */
+
+
+textarea {
+  width: 100%;
+  height: 150px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: none;
+}
+
+
+
+button {
+  padding: 0px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#saveDescriptionBtn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#cancelBtn {
+  background-color: #f44336;
+  color: white;
+}
+/* Effet de flou de l'arrière-plan */
+/* Style pour l'arrière-plan flou */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Couleur sombre avec transparence */
+  backdrop-filter: blur(5px); /* Effet de flou */
+  z-index: 10; /* Au-dessus de l'application */
+}
+
+body.modal-active {
+  filter: blur(5px); /* Applique un flou sur le corps entier */
+  pointer-events: none; /* Désactive les événements de souris pour le contenu */
+}
+/* Style pour la boîte de dialogue */
+.error-modal, .success-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  z-index: 20; /* Au-dessus de l'arrière-plan flou */
+}
+
+.error-modal h2, .success-modal h2 {
+  margin: 0 0 10px;
+  font-size: 1.5em;
+}
+
+.error-modal p, .success-modal p {
+  margin: 10px 0;
+}
+
+.error-modal button, .success-modal button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.error-modal button:hover, .success-modal  button:hover{
+  background-color: #0056b3;
+}
+
+
+
+.table-responsive {
+  max-width: 100%; /* Assure que le tableau reste dans les limites de l'écran */
+  overflow-x: auto; /* Ajoute une barre de défilement horizontale si nécessaire */
+  margin-bottom: 20px; /* Ajoute un espace sous le tableau */
+}
+
+.table-nowrap {
+  white-space: nowrap; /* Évite les retours à la ligne pour que le tableau reste compact */
+}
+
+/* Applique des tailles spécifiques à chaque colonne */
+.table td {
+  padding: 0.5rem; /* Réduit les marges internes */
+  font-size: 0.9rem; /* Réduit la taille de la police */
+  white-space: normal; /* Permet les retours à la ligne */
+  word-wrap: break-word; /* Casse les mots longs si nécessaire */
+  text-align: left; /* Aligne le texte à gauche */
+}
+
+.table th {
+  text-align: center; /* Centre les en-têtes */
+}
+
+
+.table th:first-child,
+.table td:first-child {
+  width: 3%; /* Réduit la largeur de la colonne du Num_folio */
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2)
+{
+  width: 3%; /* Réduit les colonnes Nomenclature */
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 5%; /* Réduit les colonnes  Designation */
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4)
+{
+  width: 10%; /* Ajuste Description et Descriptif détaillé */
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 15%; /* Ajuste Description et Descriptif détaillé */
+}
+
+.table th:last-child,
+.table td:last-child {
+  width: 10%; /* Colonne des actions */
+  text-align: center; /* Centre les boutons */
+}
+.btn {
+  padding: 0.2rem 0.4rem; /* Réduit la taille des boutons */
+  font-size: 0.8rem; /* Réduit la taille du texte des boutons */
+}
+
+
+.table {
+  width: 100%; /* S'assure que le tableau prend toute la largeur */
+  border-collapse: collapse; /* Réduit l'espace entre les cellules */
+}
+
+.table th, .table td {
+  padding: 0.5rem; /* Marges internes */
+  font-size: 0.9rem; /* Taille de police adaptée */
+  white-space: normal; /* Permet les retours à la ligne */
+  word-wrap: break-word; /* Casse les mots longs si nécessaire */
+  text-align: center; /* Centre le texte horizontalement */
+  vertical-align: middle; /* Centre le texte verticalement */
+}
+
+.table th {
+  background-color: #f5f5f5; /* Optionnel : fond pour les en-têtes */
+}
+
+
+.table-responsive {
+  overflow-x: auto; /* Ajoute une barre de défilement horizontale si nécessaire */
+}
+
+.bg-green {
+  background-color: #286aa7; /* Vert Bootstrap ou choisissez une autre nuance */
+}
+
+.badge {
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 50%;
+  min-width: 20px;
+}
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.notification-icon:hover::after {
+  content: "En attente de confirmation";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.notification-icon::after {
+  content: "";
+  opacity: 0;
+  visibility: hidden;
+}
+/* Pagination personnalisée */
+.ngx-pagination {
+  display: flex;
+  justify-content: right;
+  text-decoration: none;
+  margin: auto 15px;
+  
+  li {
+    border: 1px solid #d1cece;
+    
+    a, button {
+      color: #325a8e !important;
+      border: 1px solid #326c8e !important;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      background: transparent !important;
+      
+      &:hover {
+        background-color: #32698e !important;
+        color: white !important;
+      }
+    }
+    
+    &.disabled {
+      a, button {
+        color: #ccc !important;
+        border-color: #ccc !important;
+      }
+    }
+    
+    &.current {
+      background: #326c8e !important;
+      
+      span {
+        color: white !important;
+        background: transparent !important;
+      }
+    }
+  }
+}
+
