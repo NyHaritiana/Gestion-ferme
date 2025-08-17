@@ -205,6 +205,29 @@
     </pagination-controls>
   </div>
 
+
+  <div class="d-flex">
+    <div class="col-xl-8 col-md-6 mb-4 me-8">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col-auto">
+                      <i class="bi bi-house-heart fs-3 text-gray-300 opacity-70" style="color: #f7be05;"></i>
+                  </div>
+                    <div *ngFor="let stat of stats" class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                          {{ stat.type_produit }}
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stat.quantite }} {{ stat.unite }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
   <!-- Modal de succès -->
   <div class="modal" #successModal id="successModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
